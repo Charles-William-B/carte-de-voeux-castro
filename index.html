@@ -1,13 +1,237 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Carte de vœux</title>
-    <meta http-equiv="refresh" content="0; url=carte%20de%20voeux%20sp.html">
-    <script>location.replace("carte%20de%20voeux%20sp.html" + location.search + location.hash);</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#04122b">
+    <meta name="description" content="Vœux de Noël et du Nouvel An de l'Armée de l'Air du Cameroun — embarquez pour découvrir la surprise.">
+    <title>Joyeux Noël &amp; Bonne Année — Armée de l'Air du Cameroun</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <p><a href="carte%20de%20voeux%20sp.html">Ouvrir la carte de vœux</a></p>
+    <!-- Formes réutilisables -->
+    <svg class="sprite" aria-hidden="true" focusable="false">
+        <defs>
+            <linearGradient id="gBody" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stop-color="#6f86a3"/>
+                <stop offset=".5" stop-color="#eef3f9"/>
+                <stop offset="1" stop-color="#6f86a3"/>
+            </linearGradient>
+            <linearGradient id="gWing" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#d3dde9"/>
+                <stop offset="1" stop-color="#7890ad"/>
+            </linearGradient>
+            <linearGradient id="gCanopy" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#d4f0ff"/>
+                <stop offset="1" stop-color="#1d5a9c"/>
+            </linearGradient>
+            <linearGradient id="gFlame" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#fff6c2"/>
+                <stop offset=".35" stop-color="#fcd116"/>
+                <stop offset=".7" stop-color="#ce1126" stop-opacity=".8"/>
+                <stop offset="1" stop-color="#ce1126" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="gHalo">
+                <stop offset="0" stop-color="#9fd3ff" stop-opacity=".45"/>
+                <stop offset="1" stop-color="#9fd3ff" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="gGold" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#fff0b8"/>
+                <stop offset=".5" stop-color="#f2c94c"/>
+                <stop offset="1" stop-color="#b88a1c"/>
+            </linearGradient>
+
+            <symbol id="jet" viewBox="0 0 200 200">
+                <path d="M92 74 L16 124 L16 136 L91 120Z" fill="url(#gWing)"/>
+                <path d="M108 74 L184 124 L184 136 L109 120Z" fill="url(#gWing)"/>
+                <path d="M91 156 L56 180 L56 189 L92 177Z" fill="url(#gWing)"/>
+                <path d="M109 156 L144 180 L144 189 L108 177Z" fill="url(#gWing)"/>
+                <path d="M100 6 C106 16 109 34 109 54 L110 150 C110 166 106 178 100 190 C94 178 90 166 90 150 L91 54 C91 34 94 16 100 6Z" fill="url(#gBody)" stroke="rgba(255,255,255,.4)" stroke-width="1"/>
+                <path d="M100 26 C104 33 105 45 104 60 L96 60 C95 45 96 33 100 26Z" fill="url(#gCanopy)"/>
+                <rect x="98.6" y="140" width="2.8" height="44" rx="1.4" fill="#566d8b"/>
+                <path d="M24 130 L90 117" stroke="#fcd116" stroke-width="1.6" opacity=".8"/>
+                <path d="M176 130 L110 117" stroke="#fcd116" stroke-width="1.6" opacity=".8"/>
+                <g transform="translate(50 114)"><circle r="9" fill="#007a5e"/><circle r="6" fill="#ce1126"/><circle r="3" fill="#fcd116"/></g>
+                <g transform="translate(150 114)"><circle r="9" fill="#007a5e"/><circle r="6" fill="#ce1126"/><circle r="3" fill="#fcd116"/></g>
+            </symbol>
+
+            <symbol id="roundel" viewBox="0 0 40 40">
+                <circle cx="20" cy="20" r="19" fill="none" stroke="#f2c94c" stroke-width="1.2" stroke-dasharray="2 2.2"/>
+                <circle cx="20" cy="20" r="16" fill="#007a5e"/>
+                <circle cx="20" cy="20" r="11" fill="#ce1126"/>
+                <circle cx="20" cy="20" r="6" fill="#fcd116"/>
+                <path d="M20 16.2 L21 19 L23.8 19 L21.5 20.7 L22.4 23.5 L20 21.8 L17.6 23.5 L18.5 20.7 L16.2 19 L19 19Z" fill="#007a5e"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- Décor : ciel, étoiles, nuages, piste -->
+    <div class="sky" aria-hidden="true">
+        <div class="stars" id="stars"></div>
+        <span class="shooting" style="top:12%;left:78%"></span>
+        <span class="shooting" style="top:28%;left:42%"></span>
+        <div id="clouds"></div>
+        <div class="horizon"></div>
+        <div class="runway" id="runway"></div>
+    </div>
+    <div class="flybys" id="flybys" aria-hidden="true"></div>
+    <canvas id="fx" aria-hidden="true"></canvas>
+
+    <div class="app" id="app">
+        <div class="top-accent" aria-hidden="true"></div>
+        <header class="site-header">
+            <div class="identity" aria-label="Armée de l'Air du Cameroun">
+                <span class="logo-img" role="img" aria-label="Logo de l'Armée de l'Air du Cameroun"></span>
+                <div class="identity-copy">
+                    <strong>Armée de l'Air</strong>
+                    <span>République du Cameroun</span>
+                </div>
+            </div>
+            <div class="header-year" id="season">2026 — 2027</div>
+        </header>
+
+        <div class="stage">
+            <!-- ÉCRAN 1 : l'avion à toucher -->
+            <section class="screen active" id="screen-intro" aria-labelledby="introTitle">
+                <p class="eyebrow">Vol spécial · Fêtes de fin d'année</p>
+                <h1 class="title" id="introTitle">Une surprise<br><span>vous attend à bord</span></h1>
+                <button class="plane-btn" id="planeBtn" type="button" aria-label="Appuyer sur l'avion pour découvrir la surprise">
+                    <span class="halo" aria-hidden="true"></span>
+                    <span class="plane-art" aria-hidden="true">
+                        <img class="plane-photo" id="planePhoto" alt="" src="images/avion-cn235.jpg">
+                        <span class="prop front"></span>
+                        <span class="prop back"></span>
+                    </span>
+                </button>                <p class="tap-hint"><span class="hand" aria-hidden="true">👆</span><span id="tapText">Appuyez sur l'avion</span></p>
+                <div class="chip" id="introChip">✈ Chargement du plan de vol…</div>
+            </section>
+
+            <!-- ÉCRAN 2 : pas encore le jour J -->
+            <section class="screen" id="screen-wait" aria-labelledby="waitTitle">
+                <div class="wait-head">
+                    <p class="eyebrow">Mission en approche · <span id="jLabel">J-0</span></p>
+                    <h2 class="title" id="waitTitle">La surprise n'a pas<br><span>encore atterri</span></h2>
+                    <p class="lead" id="waitLead"></p>
+                </div>
+
+                <div class="wait-grid">
+                    <div class="radar-card">
+                        <div class="radar" aria-hidden="true">
+                            <div class="sweep"></div>
+                            <span class="blip" style="top:24%;left:66%;animation-delay:.6s"></span>
+                            <span class="blip" style="top:70%;left:30%;animation-delay:2.1s"></span>
+                            <span class="blip" style="top:38%;left:20%;animation-delay:3.2s"></span>
+                            <div class="holding"><svg><use href="#jet"/></svg></div>
+                            <div class="radar-target" id="radarTarget">🎁</div>
+                        </div>
+                        <p class="radar-caption">Circuit d'attente · Cap sur la surprise</p>
+                    </div>
+
+                    <div class="panel">
+                        <p class="panel-label" id="countLabel">Compte à rebours</p>
+                        <div class="countdown" role="timer" aria-live="off">
+                            <div class="unit"><b id="cdD">00</b><span>Jours</span></div>
+                            <div class="unit"><b id="cdH">00</b><span>Heures</span></div>
+                            <div class="unit"><b id="cdM">00</b><span>Minutes</span></div>
+                            <div class="unit"><b id="cdS">00</b><span>Secondes</span></div>
+                        </div>
+                        <div class="flightpath">
+                            <div class="flightpath-labels"><span>Décollage</span><span id="destLabel">25 déc.</span></div>
+                            <div class="track" id="track">
+                                <div class="done"></div>
+                                <div class="mini"><svg><use href="#jet"/></svg></div>
+                                <span class="dest" id="trackDest">🎁</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-block teaser">
+                    <p class="block-title">🔓 Indice du jour <small id="teaserDate"></small></p>
+                    <p class="teaser-text" id="teaserText"></p>
+                </div>
+
+                <div class="card-block">
+                    <p class="block-title">🕰️ Escale historique <small id="historyCount"></small></p>
+                    <ol class="history-list" id="history"></ol>
+                </div>
+
+                <div class="card-block">
+                    <p class="block-title">🎯 Quiz du jour <small>Testez vos connaissances</small></p>
+                    <p class="quiz-q" id="quizQ"></p>
+                    <div class="quiz-options" id="quizOpts"></div>
+                    <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+                </div>
+
+                <div class="card-block">
+                    <p class="block-title">🛫 Carnet de vol <small id="logCount"></small></p>
+                    <div class="logbook-grid" id="logbook"></div>
+                </div>
+
+                <div class="comeback">
+                    <span class="bell" aria-hidden="true">🔔</span>
+                    <span>Prochain indice dans <b id="midnight">--:--:--</b></span>
+                    <strong>Revenez demain pour découvrir la surprise du jour&nbsp;!</strong>
+                </div>
+
+                <div class="actions">
+                    <button class="btn" type="button" data-back>✈ Retour à l'avion</button>
+                </div>
+            </section>
+
+            <!-- ÉCRAN 3 : le message du jour J -->
+            <section class="screen" id="screen-party" aria-labelledby="partyTitle">
+                <div class="tow" aria-hidden="true">
+                    <svg><use href="#jet"/></svg>
+                    <span class="rope"></span>
+                    <span class="banner" id="towBanner">Joyeux Noël ★</span>
+                </div>
+
+                <article class="greeting-card" id="greetingCard">
+                    <div class="emblem" aria-hidden="true">
+                        <span class="logo-img"></span>
+                    </div>
+                    <p class="kicker">Armée de l'Air du Cameroun</p>
+                    <h1 class="big-title" id="partyTitle">Joyeux Noël</h1>
+                    <p class="big-year" id="partyYear">2026</p>
+                    <div class="rule" aria-hidden="true"></div>
+                    <div class="party-text" id="partyText"></div>
+                    <p class="signature">
+                        <span class="sig-from">Le</span>
+                        <strong class="sig-name">Colonel NDJIMOU Castro</strong>
+                        <span class="sig-role">CACM / EMAA</span>
+                        <span class="sig-motto">Armée de l'Air du Cameroun · Paix · Travail · Patrie</span>
+                    </p>
+                    <div class="actions">
+                        <button class="btn primary" type="button" id="replayBtn">✨ Rejouer</button>
+                        <button class="btn" type="button" id="shareBtn">📤 Partager</button>
+                        <button class="btn" type="button" data-back>✈ Retour à l'avion</button>
+                    </div>
+                    <p class="next-chip" id="partyNext"></p>
+                </article>
+            </section>
+        </div>
+
+        <footer class="site-footer">
+            <span>Paix • Travail • Patrie</span>
+            <div class="flag-mark" aria-label="Couleurs du drapeau camerounais"><span></span><span></span><span></span></div>
+            <span>Joyeuses fêtes à toutes et à tous</span>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <div class="preview" id="preview" role="dialog" aria-label="Aperçu des dates">
+        <p>👁 Mode aperçu<small id="previewInfo">Date réelle</small></p>
+        <div>
+            <button type="button" data-sim="noel">🎄 25 décembre</button>
+            <button type="button" data-sim="an">🎆 1er janvier</button>
+            <button type="button" data-sim="wait">⏳ Jour d'attente</button>
+            <button type="button" data-sim="real">📅 Aujourd'hui</button>
+            <button type="button" data-sim="close" aria-label="Fermer l'aperçu">✖</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
 </body>
 </html>
