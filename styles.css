@@ -295,7 +295,7 @@ button { font: inherit; color: inherit; }
 .plane-btn {
     position: relative;
     width: min(90vw, 640px);
-    aspect-ratio: 1015 / 405;
+    aspect-ratio: 940 / 380;
     margin: 26px 0 4px;
     padding: 0;
     border: 0;
@@ -334,7 +334,7 @@ button { font: inherit; color: inherit; }
     filter: drop-shadow(0 28px 22px rgba(0, 0, 0, .55)) drop-shadow(0 0 30px rgba(159, 211, 255, .25));
 }
 
-/* La photo brute reste cachée jusqu'à ce que le ciel soit détouré */
+/* La photo brute reste cachée jusqu'à ce qu'elle soit recadrée */
 img.plane-photo { visibility: hidden; }
 img.plane-photo.fallback { visibility: visible; border-radius: 18px; filter: drop-shadow(0 28px 22px rgba(0, 0, 0, .55)); }
 
@@ -359,8 +359,8 @@ img.plane-photo.fallback { visibility: visible; border-radius: 18px; filter: dro
     pointer-events: none;
 }
 
-.prop.front { top: 42%; left: 65%; width: 6%; height: 32%; }
-.prop.back { top: 39.5%; left: 82%; width: 4%; height: 16%; opacity: .7; }
+.prop.front { top: 58%; left: 59.5%; width: 4%; height: 22%; }
+.prop.back { top: 54%; left: 48.8%; width: 4%; height: 22%; opacity: .7; }
 
 @keyframes prop {
     from { transform: translate(-50%, -50%) scaleY(.92) skewY(4deg); opacity: .55; }

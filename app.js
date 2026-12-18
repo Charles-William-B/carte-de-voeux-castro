@@ -582,31 +582,17 @@
         toast(mode === "real" ? "📅 Retour à la date du jour" : "✈ Appuyez sur l'avion pour voir cette date");
     });
 
-    /* ---------- Photo de l'avion : recadrage et détourage du ciel ---------- */
+    /* ---------- Photo de l'avion : recadrage (le PNG est déjà détouré) ---------- */
     function cutOutPlane() {
         const img = $("#planePhoto");
         const run = () => {
             try {
-                // Zone de l'avion dans la photo (sans le bandeau du bas)
-                const sx = 30, sy = 95, sw = 1015, sh = 405;
+                // Zone de l'avion dans la photo (C-130, fond transparent)
+                const sx = 40, sy = 124, sw = 940, sh = 380;
                 const c = document.createElement("canvas");
                 c.width = sw; c.height = sh;
                 c.className = "plane-photo";
-                const ctx = c.getContext("2d");
-                ctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
-                const data = ctx.getImageData(0, 0, sw, sh), px = data.data;
-                for (let y = 0; y < sh; y++) {
-                    // Couleur du ciel, légèrement dégradée du haut vers le bas
-                    const t = (y + sy) / img.naturalHeight;
-                    const R = 197 + 9 * t, G = 209 + 5 * t, B = 223 + 1 * t;
-                    for (let x = 0; x < sw; x++) {
-                        const k = (y * sw + x) * 4;
-                        const d = Math.hypot(px[k] - R, px[k + 1] - G, px[k + 2] - B);
-                        const a = Math.min(1, Math.max(0, (d - 14) / 30));
-                        px[k + 3] = Math.round(a * 255);
-                    }
-                }
-                ctx.putImageData(data, 0, 0);
+                c.getContext("2d").drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
                 img.replaceWith(c);
             } catch (e) {
                 img.classList.add("fallback");
