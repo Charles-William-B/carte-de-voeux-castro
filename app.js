@@ -22,9 +22,8 @@
             name: "Noël", short: "25 déc.", long: "le 25 décembre", icon: "🎁",
             title: "Joyeux Noël", banner: "Joyeux Noël ★",
             lines: [
-                "En cette nuit de lumière, j'adresse à chacune et à chacun, au nom de l'Armée de l'Air du Cameroun, mes vœux les plus chaleureux.",
-                "Que la paix veille sur vos foyers comme nos équipages veillent sur le ciel de la Nation.",
-                "Joyeux Noël à vous et à tous ceux qui vous sont chers."
+                "En cette belle période de fête, je vous souhaite tout le bonheur, la paix et la santé que vous méritez.",
+                "Que la magie de Noël illumine votre foyer et vous apporte de précieux moments de partage, de rires et de douceur auprès de ceux qui vous sont chers."
             ]
         },
         an: {
